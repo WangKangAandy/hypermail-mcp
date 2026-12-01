@@ -5,12 +5,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/WangKangAandy/hypermail-mcp/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-222222?style=flat-square" alt="MIT license"></a>
+  <a href="https://github.com/WangKangAandy/email-mcp/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-222222?style=flat-square" alt="MIT license"></a>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/node-%3E%3D20-222222?style=flat-square" alt="Node.js 20 or newer"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/WangKangAandy/hypermail-mcp">GitHub</a> ·
+  <a href="https://github.com/WangKangAandy/email-mcp">GitHub</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#tools">Tool reference</a>
 </p>
@@ -43,7 +43,7 @@ Requires **Node.js 20+** and an MCP-compatible client.
 
 ```bash
 # from this repository (recommended while the npm name is settling)
-npm install -g github:WangKangAandy/hypermail-mcp
+npm install -g github:WangKangAandy/email-mcp
 xallor-email-mcp --help
 
 # or once published
@@ -57,7 +57,7 @@ xallor-email-mcp --help
   "mcpServers": {
     "xallor-email": {
       "command": "npx",
-      "args": ["-y", "github:WangKangAandy/hypermail-mcp"]
+      "args": ["-y", "github:WangKangAandy/email-mcp"]
     }
   }
 }
@@ -66,7 +66,7 @@ xallor-email-mcp --help
 Claude Code:
 
 ```bash
-claude mcp add xallor-email -- npx -y github:WangKangAandy/hypermail-mcp
+claude mcp add xallor-email -- npx -y github:WangKangAandy/email-mcp
 ```
 
 ### 3. Add a mailbox

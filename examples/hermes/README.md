@@ -24,7 +24,7 @@ in its config:
 mcp_servers:
   xallor-email:
     command: npx
-    args: ["-y", "github:WangKangAandy/hypermail-mcp"]
+    args: ["-y", "github:WangKangAandy/email-mcp"]
     env:
       XALLOR_KEY: "..."
       XALLOR_DATA_DIR: "..."
