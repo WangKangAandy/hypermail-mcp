@@ -1,11 +1,11 @@
 {
   "jobs": [
     {
-      "id": "example-hypermail-new-email-poller",
-      "name": "hypermail-new-email-poller",
-      "prompt": "Poll Hypermail MCP for at most one new inbox email. The script is the job: it stays silent when no mail is found; if a new email is found, it stores the payload and spawns a Hermes agent to handle it according to the user's memory and policy. Do not recursively schedule jobs.",
+      "id": "example-xallor-new-email-poller",
+      "name": "xallor-new-email-poller",
+      "prompt": "Poll Xallor Email MCP for at most one new inbox email. The script is the job: it stays silent when no mail is found; if a new email is found, it stores the payload and spawns a Hermes agent to handle it according to the user's memory and policy. Do not recursively schedule jobs.",
       "skills": [],
-      "script": "hypermail_new_email_poller.py",
+      "script": "xallor_new_email_poller.py",
       "no_agent": true,
       "schedule": {
         "kind": "interval",

@@ -40,7 +40,7 @@ describe("parseArgs", () => {
   });
 
   it("rejects --config", () => {
-    expect(() => parseArgs(["--config", "hypermail-config.json"])).toThrow(
+    expect(() => parseArgs(["--config", "xallor-email-config.json"])).toThrow(
       "Unknown option: --config",
     );
   });
@@ -67,9 +67,9 @@ describe("helpText", () => {
   it("documents env-only configuration without --config", () => {
     const text = helpText();
     expect(text).toContain("--version");
-    expect(text).toContain("HYPERMAIL_TRANSPORT=stdio|http");
-    expect(text).toContain("HYPERMAIL_DATA_DIR");
+    expect(text).toContain("XALLOR_TRANSPORT=stdio|http");
+    expect(text).toContain("XALLOR_DATA_DIR");
     expect(text).not.toContain("--config");
-    expect(text).not.toContain("hypermail-config.json");
+    expect(text).not.toContain("xallor-email-config.json");
   });
 });

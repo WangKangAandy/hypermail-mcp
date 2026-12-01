@@ -16,7 +16,7 @@ vi.mock("node:os", async (importOriginal) => {
 let sandbox: string;
 
 beforeEach(async () => {
-  sandbox = await mkdtemp(join(tmpdir(), "hypermail-attachment-test-"));
+  sandbox = await mkdtemp(join(tmpdir(), "xallor-attachment-test-"));
   state.root = join(sandbox, "downloads", "temporary");
   await mkdir(state.root, { recursive: true });
 });
@@ -42,7 +42,7 @@ describe("attachment file isolation", () => {
     const path = await writeAttachmentFile(name, bytes);
     expect(basename(path)).toBe(expectedName);
     expect(dirname(dirname(path))).toBe(state.root);
-    expect(basename(dirname(path))).toMatch(/^hypermail-attachment-/);
+    expect(basename(dirname(path))).toMatch(/^xallor-attachment-/);
     expect(await readFile(path)).toEqual(bytes);
     expect(await readFile(sentinel, "utf8")).toBe("untouched");
     expect((await stat(path)).mode & 0o777).toBe(0o600);

@@ -83,11 +83,11 @@ export function generateKey(): string {
 }
 
 export function helpText(): string {
-  return `hypermail-mcp — unified email MCP server
+  return `xallor-email-mcp — unified email MCP server
 
 Usage:
-  hypermail-mcp [options]
-  hypermail-mcp generate-key
+  xallor-email-mcp [options]
+  xallor-email-mcp generate-key
 
 Options:
   --http              Run as Streamable HTTP server (default: stdio)
@@ -98,31 +98,31 @@ Options:
   -h, --help          Show this help
 
 Configuration:
-  Configure the server with flat HYPERMAIL_* environment variables.
+  Configure the server with flat XALLOR_* environment variables.
   CLI flags override environment values for this invocation only.
 
 Core environment variables:
-  HYPERMAIL_DATA_DIR
-  HYPERMAIL_KEY
-  HYPERMAIL_TRANSPORT=stdio|http
-  HYPERMAIL_HTTP_PORT
-  HYPERMAIL_HTTP_HOST
-  HYPERMAIL_TOOLS_ENABLED
-  HYPERMAIL_TOOLS_DISABLED
-  HYPERMAIL_DEBUG=1|true|yes|on|debug
+  XALLOR_DATA_DIR
+  XALLOR_KEY
+  XALLOR_TRANSPORT=stdio|http
+  XALLOR_HTTP_PORT
+  XALLOR_HTTP_HOST
+  XALLOR_TOOLS_ENABLED
+  XALLOR_TOOLS_DISABLED
+  XALLOR_DEBUG=1|true|yes|on|debug
 
 Provider environment variables:
-  HYPERMAIL_OUTLOOK_CLIENT_ID
-  HYPERMAIL_OUTLOOK_TENANT_ID
-  HYPERMAIL_GMAIL_CLIENT_ID
-  HYPERMAIL_GMAIL_CLIENT_SECRET
-  HYPERMAIL_GMAIL_REDIRECT_URI
+  XALLOR_OUTLOOK_CLIENT_ID
+  XALLOR_OUTLOOK_TENANT_ID
+  XALLOR_GMAIL_CLIENT_ID
+  XALLOR_GMAIL_CLIENT_SECRET
+  XALLOR_GMAIL_REDIRECT_URI
 
 Example:
-  HYPERMAIL_TRANSPORT=http \\
-  HYPERMAIL_HTTP_PORT=8080 \\
-  HYPERMAIL_OUTLOOK_CLIENT_ID=... \\
-  HYPERMAIL_DATA_DIR=/data/hypermail \\
-  hypermail-mcp
+  XALLOR_TRANSPORT=http \\
+  XALLOR_HTTP_PORT=8080 \\
+  XALLOR_OUTLOOK_CLIENT_ID=... \\
+  XALLOR_DATA_DIR=/data/xallor-email \\
+  xallor-email-mcp
 `;
 }

@@ -17,7 +17,7 @@ export function applyMarkdownDraftEdit(html: string, oldText: string, newText: s
   if (markdown.indexOf(oldText, selected + 1) >= 0) throw new Error("old_text matched multiple sections in the current draft body; provide a more specific selection");
   const finish = selected + oldText.length;
   // Markers are plain text: they do not introduce Markdown syntax or alter ancestors.
-  let marker = "HYPERMAILSELECTIONBOUNDARY";
+  let marker = "XALLORSELECTIONBOUNDARY";
   while (html.includes(marker) || markdown.includes(marker)) marker += "X";
   const tree = parseDraftHtml(html);
   const boundaries: Boundary[] = [];

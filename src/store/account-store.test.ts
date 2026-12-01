@@ -20,7 +20,7 @@ function account(overrides: Partial<AccountRecord> = {}): AccountRecord {
 }
 
 async function withDataDir<T>(fn: (dataDir: string) => Promise<T>): Promise<T> {
-  const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), "hypermail-account-store-"));
+  const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), "xallor-account-store-"));
   try {
     return await fn(dataDir);
   } finally {
@@ -279,7 +279,7 @@ describe("AccountStore", () => {
       }]);
 
       const events = lines.map((line) =>
-        (JSON.parse(line.replace(/^\[hypermail-mcp\] debug /, "")) as { event: string }).event,
+        (JSON.parse(line.replace(/^\[xallor-email-mcp\] debug /, "")) as { event: string }).event,
       );
       expect(events).toContain("updateTokens");
       expect(events).toContain("updateNewEmailCheckpoint");

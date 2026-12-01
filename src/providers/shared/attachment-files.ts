@@ -9,7 +9,7 @@ export async function writeAttachmentFile(
   name: string,
   content: Buffer | Readable,
 ): Promise<string> {
-  const directory = await mkdtemp(join(tmpdir(), "hypermail-attachment-"));
+  const directory = await mkdtemp(join(tmpdir(), "xallor-attachment-"));
   try {
     await chmod(directory, 0o700);
     const extension = extname(name.replace(/\\/g, "/"));

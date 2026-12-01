@@ -1,16 +1,17 @@
 {
-  "name": "hypermail-mcp",
-  "version": "0.7.32",
-  "description": "Open-source MCP server for AI agents to manage Gmail, Outlook, Microsoft 365, and IMAP mailboxes through one unified interface.",
+  "name": "xallor-email-mcp",
+  "version": "0.8.0",
+  "description": "Xallor Email MCP — unified Gmail, Outlook, Microsoft 365, and IMAP tools for AI agents.",
   "type": "module",
   "bin": {
-    "hypermail-mcp": "dist/cli.js"
+    "xallor-email-mcp": "dist/cli.js"
   },
   "main": "dist/cli.js",
   "files": [
     "dist",
     "README.md",
     "LICENSE",
+    "NOTICE",
     "examples"
   ],
   "scripts": {
@@ -28,6 +29,7 @@
     "node": ">=20"
   },
   "keywords": [
+    "xallor",
     "mcp",
     "model-context-protocol",
     "email",
@@ -40,14 +42,15 @@
     "imap",
     "smtp"
   ],
+  "author": "Xallor",
   "license": "MIT",
-  "homepage": "https://hypermail.hypersimple.ch",
+  "homepage": "https://github.com/WangKangAandy/hypermail-mcp",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hypersimple-ch/hypermail-mcp.git"
+    "url": "git+https://github.com/WangKangAandy/hypermail-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/hypersimple-ch/hypermail-mcp/issues"
+    "url": "https://github.com/WangKangAandy/hypermail-mcp/issues"
   },
   "dependencies": {
     "@azure/msal-node": "^2.16.2",

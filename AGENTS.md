@@ -1,6 +1,6 @@
-# hypermail-mcp
+# xallor-email-mcp
 
-Open-source email MCP server — agents manage Gmail, Outlook, Microsoft 365, and IMAP mailboxes through one unified interface, keyed by email address.
+Xallor Email MCP — agents manage Gmail, Outlook, Microsoft 365, and IMAP mailboxes through one unified interface, keyed by email address.
 
 ## Purpose
 
@@ -15,7 +15,7 @@ Provides 24 tools to pi for email operations via the Model Context Protocol:
 
 ```
 src/
-├── cli.ts              # Entry point → dist/cli.js (bin: hypermail-mcp)
+├── cli.ts              # Entry point → dist/cli.js (bin: xallor-email-mcp)
 ├── server.ts           # MCP server setup (stdio + HTTP), session management
 ├── version.ts          # Version constant
 ├── config.ts           # env-only config types + resolution
@@ -62,12 +62,12 @@ pnpm start        # Run dist/cli.js directly
 ### Environment
 
 Common env vars:
-- `HYPERMAIL_DATA_DIR` — directory for token/account storage
-- `HYPERMAIL_KEY` — encryption key/passphrase for token storage
-- `HYPERMAIL_OUTLOOK_CLIENT_ID` — optional Azure/Entra app registration client ID
-- `HYPERMAIL_OUTLOOK_TENANT_ID` — optional Azure/Entra tenant ID
-- `HYPERMAIL_GMAIL_CLIENT_ID` — optional Google OAuth client override; blank uses the built-in public Desktop client
-- `HYPERMAIL_GMAIL_CLIENT_SECRET` — optional secret override; blank uses the built-in secret only for the built-in client ID, never a custom ID
+- `XALLOR_DATA_DIR` — directory for token/account storage
+- `XALLOR_KEY` — encryption key/passphrase for token storage
+- `XALLOR_OUTLOOK_CLIENT_ID` — optional Azure/Entra app registration client ID
+- `XALLOR_OUTLOOK_TENANT_ID` — optional Azure/Entra tenant ID
+- `XALLOR_GMAIL_CLIENT_ID` — optional Google OAuth client override; blank uses the built-in public Desktop client
+- `XALLOR_GMAIL_CLIENT_SECRET` — optional secret override; blank uses the built-in secret only for the built-in client ID, never a custom ID
 
 ## Key Dependencies
 

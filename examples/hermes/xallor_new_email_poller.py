@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Poll Hypermail MCP for one new inbox email and hand it to Hermes.
+"""Poll Xallor Email MCP for one new inbox email and hand it to Hermes.
 
 This example is intended to run as a quiet Hermes scheduler job. It reads the
-Hypermail MCP server definition from Hermes config, calls `get_new_emails`,
+Xallor Email MCP server definition from Hermes config, calls `get_new_emails`,
 writes any returned email payload to disk, and spawns a Hermes agent to handle
 that payload.
 """
@@ -22,28 +22,28 @@ import yaml
 
 HERMES_HOME = Path(os.environ.get("HERMES_HOME", Path.home() / ".hermes"))
 CONFIG_PATH = Path(os.environ.get("HERMES_CONFIG", HERMES_HOME / "config.yaml"))
-STATE_DIR = Path(os.environ.get("HYPERMAIL_POLLER_STATE_DIR", HERMES_HOME / "hypermail-poller"))
+STATE_DIR = Path(os.environ.get("XALLOR_POLLER_STATE_DIR", HERMES_HOME / "xallor-email-poller"))
 INCOMING_DIR = STATE_DIR / "incoming"
 LOG_DIR = STATE_DIR / "logs"
 LOCK_PATH = STATE_DIR / "poller.lock"
 PROFILE = os.environ.get("HERMES_PROFILE", "default")
-SOURCE = os.environ.get("HYPERMAIL_POLLER_SOURCE", "hypermail-poller")
-LIMIT = int(os.environ.get("HYPERMAIL_POLLER_LIMIT", "1"))
+SOURCE = os.environ.get("XALLOR_POLLER_SOURCE", "xallor-email-poller")
+LIMIT = int(os.environ.get("XALLOR_POLLER_LIMIT", "1"))
 USER_POLICY = os.environ.get(
-    "HYPERMAIL_POLLER_POLICY",
+    "XALLOR_POLLER_POLICY",
     "<Add your user-specific email handling policy here.>",
 )
 
 
-def load_hypermail_config() -> tuple[str, list[str], dict[str, str]]:
+def load_xallor_email_config() -> tuple[str, list[str], dict[str, str]]:
     data = yaml.safe_load(CONFIG_PATH.read_text()) or {}
-    server = ((data.get("mcp_servers") or {}).get("hypermail") or {})
+    server = ((data.get("mcp_servers") or {}).get("xallor-email") or {})
     command = server.get("command")
     if not command:
-        raise RuntimeError("mcp_servers.hypermail.command is missing")
+        raise RuntimeError("mcp_servers.xallor-email.command is missing")
     args = server.get("args") or []
     if not isinstance(args, list):
-        raise RuntimeError("mcp_servers.hypermail.args must be a list")
+        raise RuntimeError("mcp_servers.xallor-email.args must be a list")
     env = {str(k): str(v) for k, v in (server.get("env") or {}).items()}
     return str(command), [str(a) for a in args], env
 
@@ -54,7 +54,7 @@ async def call_get_new_emails_async() -> dict[str, Any]:
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
 
-    command, args, mcp_env = load_hypermail_config()
+    command, args, mcp_env = load_xallor_email_config()
     env = os.environ.copy()
     env.update(mcp_env)
     server_params = StdioServerParameters(command=command, args=args, env=env)
@@ -87,7 +87,7 @@ def call_get_new_emails() -> dict[str, Any]:
 
 
 def spawn_agent(payload_path: Path) -> None:
-    prompt = f"""A Hypermail poll found one new inbox email.
+    prompt = f"""A Xallor poll found one new inbox email.
 
 The full JSON payload is saved at:
 {payload_path}
@@ -95,7 +95,7 @@ The full JSON payload is saved at:
 Do this now:
 1. Read the JSON payload.
 2. Handle only the email in that payload.
-3. If bodyTruncated is true or the body is insufficient, use Hypermail MCP `read_email` with the payload account/id.
+3. If bodyTruncated is true or the body is insufficient, use Xallor Email MCP `read_email` with the payload account/id.
 4. Act according to the user's memory and policy.
 5. User-specific policy placeholder:
 {USER_POLICY}
@@ -168,5 +168,5 @@ if __name__ == "__main__":
     try:
         raise SystemExit(main())
     except Exception as e:
-        print(f"hypermail poller error: {e}", file=sys.stderr)
+        print(f"xallor-email poller error: {e}", file=sys.stderr)
         raise SystemExit(1)

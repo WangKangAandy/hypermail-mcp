@@ -30,7 +30,7 @@ export function createLogger(opts: CreateLoggerOptions): Logger {
           event,
           ...sanitizeFields(fields),
         };
-        write(`[hypermail-mcp] debug ${JSON.stringify(payload)}\n`);
+        write(`[xallor-email-mcp] debug ${JSON.stringify(payload)}\n`);
       } catch {
         // Logging must never affect runtime behavior.
       }

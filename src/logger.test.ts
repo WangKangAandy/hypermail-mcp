@@ -22,8 +22,8 @@ describe("logger", () => {
     });
 
     expect(lines).toHaveLength(1);
-    expect(lines[0]).toMatch(/^\[hypermail-mcp\] debug /);
-    const payload = JSON.parse(lines[0]!.replace(/^\[hypermail-mcp\] debug /, "")) as Record<string, unknown>;
+    expect(lines[0]).toMatch(/^\[xallor-email-mcp\] debug /);
+    const payload = JSON.parse(lines[0]!.replace(/^\[xallor-email-mcp\] debug /, "")) as Record<string, unknown>;
     expect(payload).toMatchObject({
       component: "test",
       event: "event",

@@ -38,7 +38,7 @@ export async function startServer(opts: ServerOptions): Promise<void> {
   // HTTP mode creates one per session; stdio mode uses a single instance.
   const createServer = (): McpServer => {
     const s = new McpServer(
-      { name: "hypermail-mcp", version: VERSION },
+      { name: "xallor-email-mcp", version: VERSION },
       { capabilities: { tools: {}, logging: {} } },
     );
     registerTools(s, { store, registry, tools, logger });
@@ -222,7 +222,7 @@ export async function startHttp(
       await session.transport.handleRequest(req, res, body);
     } catch {
       // Never log request bodies or provider credentials from arbitrary error objects.
-      console.error("[hypermail-mcp] HTTP request failed");
+      console.error("[xallor-email-mcp] HTTP request failed");
       if (!res.headersSent) {
         res.writeHead(500);
         res.end("internal error");
@@ -235,7 +235,7 @@ export async function startHttp(
         try {
           await allocated.server.close();
         } catch {
-          console.error("[hypermail-mcp] Failed to close rejected HTTP initialization");
+          console.error("[xallor-email-mcp] Failed to close rejected HTTP initialization");
         }
       }
     }
@@ -243,7 +243,7 @@ export async function startHttp(
   http.on("close", () => {
     for (const session of sessions.values()) {
       void session.server.close().catch(() => {
-        console.error("[hypermail-mcp] Failed to close HTTP session");
+        console.error("[xallor-email-mcp] Failed to close HTTP session");
       });
     }
     sessions.clear();
@@ -255,6 +255,6 @@ export async function startHttp(
       resolve();
     });
   });
-  console.error(`[hypermail-mcp] listening on http://${host}:${port}/mcp`);
+  console.error(`[xallor-email-mcp] listening on http://${host}:${port}/mcp`);
   return http;
 }

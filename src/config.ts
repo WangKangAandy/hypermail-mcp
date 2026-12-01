@@ -55,7 +55,7 @@ export interface CliOverrides {
 
 /**
  * Every tool that {@link registerTools} may register.
- * Used for validation — typos in HYPERMAIL_TOOLS_* are caught at startup.
+ * Used for validation — typos in XALLOR_TOOLS_* are caught at startup.
  */
 export const KNOWN_TOOLS = [
   "list_accounts",

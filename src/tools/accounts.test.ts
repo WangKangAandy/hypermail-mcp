@@ -114,7 +114,7 @@ describe("account tools", () => {
 async function withSettingsStore(
   fn: (store: AccountStore, dataDir: string, set: Handler) => Promise<void>,
 ): Promise<void> {
-  const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), "hypermail-settings-test-"));
+  const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), "xallor-settings-test-"));
   const key = Buffer.alloc(32, 9);
   try {
     const store = await AccountStore.open({ dataDir, key });
@@ -144,7 +144,7 @@ async function withProviderSettingsStore(
   provider: Record<string, unknown>,
   fn: (dataDir: string, handlers: Map<string, Handler>) => Promise<void>,
 ): Promise<void> {
-  const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), "hypermail-provider-settings-test-"));
+  const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), "xallor-provider-settings-test-"));
   const key = Buffer.alloc(32, 9);
   try {
     const store = await AccountStore.open({ dataDir, key });

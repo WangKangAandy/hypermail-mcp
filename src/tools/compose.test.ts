@@ -274,7 +274,7 @@ describe("draft_email", () => {
     expect(logText).not.toContain("SECRET BODY");
     expect(logText).not.toContain("Secret subject");
     const events = lines.map((line) =>
-      (JSON.parse(line.replace(/^\[hypermail-mcp\] debug /, "")) as { event: string }).event,
+      (JSON.parse(line.replace(/^\[xallor-email-mcp\] debug /, "")) as { event: string }).event,
     );
     expect(events).toEqual(expect.arrayContaining([
       "start",
@@ -495,7 +495,7 @@ describe("edit_draft", () => {
 
   it("replays Outlook body updates after stale attachment handling", async () => {
     vi.useFakeTimers();
-    const dir = mkdtempSync(join(tmpdir(), "hypermail-compose-test-"));
+    const dir = mkdtempSync(join(tmpdir(), "xallor-compose-test-"));
     const filePath = join(dir, "note.txt");
     writeFileSync(filePath, "attachment");
 

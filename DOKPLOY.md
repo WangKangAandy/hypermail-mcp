@@ -1,4 +1,4 @@
-# Deploy hypermail-mcp to Dokploy
+# Deploy xallor-email-mcp to Dokploy
 
 Dockerfile-only deployment — no compose file, no port bindings, no manual labels. Everything is configured in the Dokploy UI.
 
@@ -23,7 +23,7 @@ Go to the **Environment** tab and add:
 
 | Variable | Value |
 |----------|-------|
-| `HYPERMAIL_KEY` | Run `hypermail-mcp generate-key` or `openssl rand -base64 32` and paste the output |
+| `XALLOR_KEY` | Run `xallor-email-mcp generate-key` or `openssl rand -base64 32` and paste the output |
 
 This key encrypts your OAuth tokens at rest. Back it up — if lost, you'll need to re-authenticate every email account.
 
@@ -51,8 +51,8 @@ Preserve `Mcp-Session-Id`, `Mcp-Protocol-Version`, `Content-Type`, and `Accept`
 headers in both directions, retain SSE streaming without response buffering,
 and allow GET, POST, and DELETE.
 
-`HYPERMAIL_KEY` is encryption at rest, not caller authentication. MCP session
-IDs are not credentials. `HYPERMAIL_TOOLS_ENABLED`/`HYPERMAIL_TOOLS_DISABLED`
+`XALLOR_KEY` is encryption at rest, not caller authentication. MCP session
+IDs are not credentials. `XALLOR_TOOLS_ENABLED`/`XALLOR_TOOLS_DISABLED`
 provide tool filtering only; they are not an HTTP security boundary.
 
 If public hosted Gmail OAuth is needed, exempt only the existing
@@ -64,7 +64,7 @@ remains provider-owned. Do not expose the whole backend for this exception.
 Click **Deploy**. Check **Logs** — you should see:
 
 ```
-[hypermail-mcp] listening on http://0.0.0.0:3000/mcp
+[xallor-email-mcp] listening on http://0.0.0.0:3000/mcp
 ```
 
 ### 6. Verify
@@ -85,7 +85,7 @@ alone is not proof of a safe deployment.
 ```json
 {
   "mcpServers": {
-    "hypermail-http": {
+    "xallor-email-http": {
       "type": "streamableHttp",
       "url": "https://mail-api.example.com/mcp"
     }
@@ -99,11 +99,11 @@ Set these in the **Environment** tab — only for providers you use:
 
 | Variable | Provider |
 |----------|----------|
-| `HYPERMAIL_OUTLOOK_CLIENT_ID` | Outlook |
-| `HYPERMAIL_OUTLOOK_TENANT_ID` | Outlook |
-| `HYPERMAIL_GMAIL_CLIENT_ID` | Gmail (blank uses the built-in Hypermail MCP client) |
-| `HYPERMAIL_GMAIL_CLIENT_SECRET` | Gmail (optional override; built-in secret only for the built-in Desktop ID) |
-| `HYPERMAIL_GMAIL_REDIRECT_URI` | Gmail hosted OAuth callback |
+| `XALLOR_OUTLOOK_CLIENT_ID` | Outlook |
+| `XALLOR_OUTLOOK_TENANT_ID` | Outlook |
+| `XALLOR_GMAIL_CLIENT_ID` | Gmail (blank uses the built-in Xallor Email MCP client) |
+| `XALLOR_GMAIL_CLIENT_SECRET` | Gmail (optional override; built-in secret only for the built-in Desktop ID) |
+| `XALLOR_GMAIL_REDIRECT_URI` | Gmail hosted OAuth callback |
 
 For remote authorization without a public OAuth callback, leave Gmail OAuth
 variables blank to use the built-in Desktop pair. Open the authorization link
@@ -112,10 +112,10 @@ on your own computer and supply the full final callback URL to
 between calls; localhost refers to the browser machine, not this deployment.
 
 For hosted Gmail OAuth, create a Google OAuth **Web application** client, set
-its `HYPERMAIL_GMAIL_CLIENT_ID` and `HYPERMAIL_GMAIL_CLIENT_SECRET`, and register
+its `XALLOR_GMAIL_CLIENT_ID` and `XALLOR_GMAIL_CLIENT_SECRET`, and register
 the exact callback URL, for example
 `https://mail-api.example.com/oauth/gmail/callback`. Set the same value as
-`HYPERMAIL_GMAIL_REDIRECT_URI`. The default client does not automatically authorize
+`XALLOR_GMAIL_REDIRECT_URI`. The default client does not automatically authorize
 your deployment's callback URL. Check the consent-screen audience and test users,
 then redeploy to reload environment changes. Google's official Gmail MCP also uses
 OAuth 2.0; service accounts only work for Google Workspace domain-wide

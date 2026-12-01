@@ -32,14 +32,14 @@ describe("GmailProvider", () => {
       consumeAuthorizationResponse: vi.fn(),
     });
     vi.mocked(completeAuthorizationCode).mockResolvedValue({
-      email: "Mateo.Tiedra@OrionFestival.ch",
+      email: "Agent.User@ExampleMail.test",
       tokens: {
         clientId: "client-id",
         accessToken: "new-access-token",
         refreshToken: "new-refresh-token",
         expiryDate: Date.now() + 3600_000,
         scopes: ["https://www.googleapis.com/auth/gmail.modify"],
-        email: "Mateo.Tiedra@OrionFestival.ch",
+        email: "Agent.User@ExampleMail.test",
       },
     });
   });
@@ -77,9 +77,9 @@ describe("GmailProvider", () => {
     const provider = new GmailProvider({ store, clientId: "client-id" });
     const clients = (provider as unknown as { clients: GmailClientFactory }).clients;
     const existing: AccountRecord = {
-      email: "mateo.tiedra@orionfestival.ch",
+      email: "agent.user@examplemail.test",
       provider: "gmail",
-      displayName: "mateo.tiedra@orionfestival.ch",
+      displayName: "agent.user@examplemail.test",
       addedAt: "2026-07-20T20:00:00.000Z",
       tokens: {
         clientId: "client-id",
@@ -87,7 +87,7 @@ describe("GmailProvider", () => {
         refreshToken: "old-refresh-token",
         expiryDate: Date.now() - 3600_000,
         scopes: ["https://www.googleapis.com/auth/gmail.modify"],
-        email: "mateo.tiedra@orionfestival.ch",
+        email: "agent.user@examplemail.test",
       },
     };
     const cached = clients.get(existing);

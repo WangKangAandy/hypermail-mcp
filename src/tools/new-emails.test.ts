@@ -283,7 +283,7 @@ describe("get_new_emails", () => {
 
     expect(data.count).toBe(1);
     const events = lines.map((line) =>
-      (JSON.parse(line.replace(/^\[hypermail-mcp\] debug /, "")) as { event: string }).event,
+      (JSON.parse(line.replace(/^\[xallor-email-mcp\] debug /, "")) as { event: string }).event,
     );
     expect(events).toEqual(expect.arrayContaining([
       "start",
@@ -526,7 +526,7 @@ describe("get_new_emails", () => {
     ["single", "claim"], ["all", "claim"],
     ["single", "baseline"], ["all", "baseline"],
   ] as const)("awaits a %s-account durable %s blocked on the store's serial lock", async (mode, stage) => {
-    const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), "hypermail-poll-lock-"));
+    const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), "xallor-poll-lock-"));
     const key = Buffer.alloc(32, 19);
     const releaseLock = deferred<void>();
     let lockTask: Promise<void> | undefined;
@@ -743,7 +743,7 @@ describe("get_new_emails", () => {
   });
 
   it("claims concurrent hydrated candidates only once across store instances", async () => {
-    const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), "hypermail-new-emails-"));
+    const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), "xallor-new-emails-"));
     try {
       const base = await AccountStore.open({ dataDir, key: Buffer.alloc(32, 7) });
       const acct = await base.upsertAccount(account("a@example.com", {

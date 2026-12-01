@@ -1,19 +1,19 @@
 ---
 name: updatenpm
-description: Release hypermail-mcp to the upstream npm registry and push the matching Git commit and tag. Use when asked to update, publish, or release the hypermail npm package, including patch, minor, or major releases.
-compatibility: Requires npm and pnpm, npm publish access to hypermail-mcp, and Git push access to the origin repository.
+description: Release xallor-email-mcp to the npm registry and push the matching Git commit and tag. Use when asked to update, publish, or release the Xallor Email MCP npm package, including patch, minor, or major releases.
+compatibility: Requires npm and pnpm, npm publish access to xallor-email-mcp, and Git push access to the origin repository.
 ---
 
-# Release hypermail-mcp to npm
+# Release xallor-email-mcp to npm
 
 Accept an optional release level: `patch`, `minor`, or `major`. Default to `patch`. Reject any other value.
 
 ## Safety and prerequisites
 
-1. Run from the `hypermail-mcp` repository root.
+1. Run from the `xallor-email-mcp` repository root.
 2. Inspect `git status --short`, the current branch, and configured `origin`. Do not release from a dirty worktree or an unexpected branch without asking the user.
 3. Confirm the local branch is synchronized with its upstream.
-4. Check `npm whoami` and verify that `npm view hypermail-mcp version` matches the latest release expected from the Git tags.
+4. Check `npm whoami` and verify that `npm view xallor-email-mcp version` matches the latest release expected from the Git tags.
 5. Explicitly loading or invoking this skill authorizes the complete release workflow, including npm publication and pushing Git refs. Proceed directly without asking for another confirmation. If the skill was only inspected or discussed rather than invoked for a release, do not publish.
 
 ## Release workflow
@@ -46,7 +46,7 @@ Accept an optional release level: `patch`, `minor`, or `major`. Default to `patc
 5. After npm publication succeeds, verify the published version:
 
    ```bash
-   npm view hypermail-mcp version
+   npm view xallor-email-mcp version
    ```
 
 6. Push the release commit and tag:

@@ -45,12 +45,12 @@ export function decrypt<T = unknown>(buf: Buffer, key: Buffer): T {
 
 export function resolveDataDir(explicit?: string): string {
   if (explicit && explicit.length > 0) return explicit;
-  const envDataDir = process.env.HYPERMAIL_DATA_DIR;
+  const envDataDir = process.env.XALLOR_DATA_DIR;
   if (envDataDir && envDataDir.length > 0) return envDataDir;
   const dataHome = process.env.XDG_DATA_HOME && process.env.XDG_DATA_HOME.length > 0
     ? process.env.XDG_DATA_HOME
     : path.join(homedir(), ".local", "share");
-  return path.join(dataHome, "hypermail-mcp");
+  return path.join(dataHome, "xallor-email-mcp");
 }
 
 export function parseEnvKey(raw: string): Buffer | undefined {
@@ -69,7 +69,7 @@ export function parseEnvKey(raw: string): Buffer | undefined {
 }
 
 export async function resolveKey(dataDir: string): Promise<Buffer> {
-  const env = process.env.HYPERMAIL_KEY;
+  const env = process.env.XALLOR_KEY;
   if (env && env.length > 0) {
     const k = parseEnvKey(env);
     if (k) return k;
@@ -137,7 +137,7 @@ export async function writeAtomic(filePath: string, data: Buffer): Promise<void>
 async function tryKeytarGet(): Promise<Buffer | undefined> {
   try {
     const mod = (await import("keytar")) as typeof import("keytar");
-    const val = await mod.getPassword("hypermail-mcp", "master");
+    const val = await mod.getPassword("xallor-email-mcp", "master");
     if (val) {
       const buf = Buffer.from(val, "base64");
       if (buf.length === KEY_LEN) return buf;
@@ -151,7 +151,7 @@ async function tryKeytarGet(): Promise<Buffer | undefined> {
 async function tryKeytarSet(key: Buffer): Promise<void> {
   try {
     const mod = (await import("keytar")) as typeof import("keytar");
-    await mod.setPassword("hypermail-mcp", "master", key.toString("base64"));
+    await mod.setPassword("xallor-email-mcp", "master", key.toString("base64"));
   } catch {
     /* ignore */
   }

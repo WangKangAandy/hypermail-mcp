@@ -10,7 +10,7 @@ import {
 import { OUTLOOK_IMMUTABLE_ID_PREFER, resolveOutlookWebLink } from "./web-links.js";
 
 /** Hidden HTML comment placed at the thread boundary to survive Graph HTML normalization. */
-export const THREAD_MARKER = "<!-- hypermail-thread-boundary -->";
+export const THREAD_MARKER = "<!-- xallor-thread-boundary -->";
 
 const MESSAGE_REFERENCE_SELECT = "id,webLink,parentFolderId";
 const REPRESENTATION_PREFER = `return=representation, ${OUTLOOK_IMMUTABLE_ID_PREFER}`;

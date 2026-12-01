@@ -11,19 +11,19 @@ import { KNOWN_TOOLS } from "../config.js";
 
 // ── Env var names ──
 
-const ENV_DATA_DIR = "HYPERMAIL_DATA_DIR";
-const ENV_KEY = "HYPERMAIL_KEY";
-const ENV_TRANSPORT = "HYPERMAIL_TRANSPORT";
-const ENV_HTTP_PORT = "HYPERMAIL_HTTP_PORT";
-const ENV_HTTP_HOST = "HYPERMAIL_HTTP_HOST";
-const ENV_TOOLS_DISABLED = "HYPERMAIL_TOOLS_DISABLED";
-const ENV_TOOLS_ENABLED = "HYPERMAIL_TOOLS_ENABLED";
-const ENV_DEBUG = "HYPERMAIL_DEBUG";
-const ENV_OUTLOOK_CLIENT_ID = "HYPERMAIL_OUTLOOK_CLIENT_ID";
-const ENV_OUTLOOK_TENANT_ID = "HYPERMAIL_OUTLOOK_TENANT_ID";
-const ENV_GMAIL_CLIENT_ID = "HYPERMAIL_GMAIL_CLIENT_ID";
-const ENV_GMAIL_CLIENT_SECRET = "HYPERMAIL_GMAIL_CLIENT_SECRET";
-const ENV_GMAIL_REDIRECT_URI = "HYPERMAIL_GMAIL_REDIRECT_URI";
+const ENV_DATA_DIR = "XALLOR_DATA_DIR";
+const ENV_KEY = "XALLOR_KEY";
+const ENV_TRANSPORT = "XALLOR_TRANSPORT";
+const ENV_HTTP_PORT = "XALLOR_HTTP_PORT";
+const ENV_HTTP_HOST = "XALLOR_HTTP_HOST";
+const ENV_TOOLS_DISABLED = "XALLOR_TOOLS_DISABLED";
+const ENV_TOOLS_ENABLED = "XALLOR_TOOLS_ENABLED";
+const ENV_DEBUG = "XALLOR_DEBUG";
+const ENV_OUTLOOK_CLIENT_ID = "XALLOR_OUTLOOK_CLIENT_ID";
+const ENV_OUTLOOK_TENANT_ID = "XALLOR_OUTLOOK_TENANT_ID";
+const ENV_GMAIL_CLIENT_ID = "XALLOR_GMAIL_CLIENT_ID";
+const ENV_GMAIL_CLIENT_SECRET = "XALLOR_GMAIL_CLIENT_SECRET";
+const ENV_GMAIL_REDIRECT_URI = "XALLOR_GMAIL_REDIRECT_URI";
 const DEFAULT_TRANSPORT: Transport = "stdio";
 const DEFAULT_HTTP_PORT = 3000;
 const DEFAULT_HTTP_HOST = "127.0.0.1";
@@ -179,7 +179,7 @@ function resolveProvidersConfig(): ProvidersConfig | undefined {
 // ── Loading ──
 
 /**
- * Load and validate configuration from the compact HYPERMAIL_* environment
+ * Load and validate configuration from the compact XALLOR_* environment
  * contract, then apply selected CLI overrides.
  */
 export function loadConfig(cliOverrides: CliOverrides = {}): LoadConfigResult {

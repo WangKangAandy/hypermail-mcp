@@ -23,7 +23,7 @@ async function main(): Promise<void> {
 
   const { config, warnings } = loadConfig(opts.overrides);
   for (const warning of warnings) {
-    process.stderr.write(`[hypermail-mcp] warning: ${warning}\n`);
+    process.stderr.write(`[xallor-email-mcp] warning: ${warning}\n`);
   }
 
   await startServer({ config });
@@ -31,6 +31,6 @@ async function main(): Promise<void> {
 
 main().catch((err) => {
   // eslint-disable-next-line no-console
-  console.error("[hypermail-mcp] fatal:", err);
+  console.error("[xallor-email-mcp] fatal:", err);
   process.exit(1);
 });

@@ -1,4 +1,4 @@
-# Hosting hypermail-mcp
+# Hosting xallor-email-mcp
 
 This server runs either as a local stdio MCP (per-user) or as a hosted HTTP
 service. This doc covers the HTTP case.
@@ -10,10 +10,10 @@ directly to the public internet.
 ## Quick start
 
 ```bash
-HYPERMAIL_KEY=$(hypermail-mcp generate-key) \
-HYPERMAIL_DATA_DIR=/var/lib/mcp \
-HYPERMAIL_OUTLOOK_CLIENT_ID=<your-entra-app-id> \
-hypermail-mcp --http --host 0.0.0.0 --port 3000
+XALLOR_KEY=$(xallor-email-mcp generate-key) \
+XALLOR_DATA_DIR=/var/lib/mcp \
+XALLOR_OUTLOOK_CLIENT_ID=<your-entra-app-id> \
+xallor-email-mcp --http --host 0.0.0.0 --port 3000
 ```
 
 Endpoint: `POST/GET/DELETE http://<host>:3000/mcp` (Streamable HTTP).
@@ -24,33 +24,33 @@ closed.
 
 ## Required environment
 
-- `HYPERMAIL_KEY` — set explicitly when hosted. Use `hypermail-mcp generate-key`
+- `XALLOR_KEY` — set explicitly when hosted. Use `xallor-email-mcp generate-key`
   for a base64 32-byte key, or provide any passphrase (SHA-256 derives a key).
   Losing this key makes the existing accounts file unreadable.
-- `HYPERMAIL_DATA_DIR` — a persistent, writable directory. The encrypted
+- `XALLOR_DATA_DIR` — a persistent, writable directory. The encrypted
   accounts blob lives at `${DIR}/accounts.json.enc`.
 - Provider credentials only for providers you use. Outlook can use the built-in
   public client for local/device-code flows, but hosted operators should set
-  `HYPERMAIL_OUTLOOK_CLIENT_ID` to an Entra app they control.
+  `XALLOR_OUTLOOK_CLIENT_ID` to an Entra app they control.
 
 ## Docker (minimal)
 
 ```dockerfile
 FROM node:22-alpine
-RUN npm install -g hypermail-mcp
+RUN npm install -g xallor-email-mcp
 RUN mkdir -p /var/lib/mcp
 VOLUME /var/lib/mcp
 EXPOSE 3000
-CMD ["hypermail-mcp", "--http", "--host", "0.0.0.0", "--port", "3000", "--data-dir", "/var/lib/mcp"]
+CMD ["xallor-email-mcp", "--http", "--host", "0.0.0.0", "--port", "3000", "--data-dir", "/var/lib/mcp"]
 ```
 
 ```bash
 # Pass values through from your shell or deployment secret store.
 docker run -d -p 127.0.0.1:3000:3000 \
-  -e HYPERMAIL_KEY \
-  -e HYPERMAIL_OUTLOOK_CLIENT_ID \
-  -v hypermail-data:/var/lib/mcp \
-  hypermail-mcp
+  -e XALLOR_KEY \
+  -e XALLOR_OUTLOOK_CLIENT_ID \
+  -v xallor-email-data:/var/lib/mcp \
+  xallor-email-mcp
 ```
 
 ## Reverse proxies
@@ -64,9 +64,9 @@ headers in both directions, support SSE streaming without response buffering,
 and allow GET, POST, and DELETE. Validate allowed Host and Origin values at
 this boundary; do not trust arbitrary client-supplied forwarded headers.
 
-`HYPERMAIL_KEY` encrypts stored accounts at rest, and session IDs identify MCP
-sessions: neither authenticates callers. `HYPERMAIL_TOOLS_ENABLED` and
-`HYPERMAIL_TOOLS_DISABLED` limit available tools, not who may invoke them.
+`XALLOR_KEY` encrypts stored accounts at rest, and session IDs identify MCP
+sessions: neither authenticates callers. `XALLOR_TOOLS_ENABLED` and
+`XALLOR_TOOLS_DISABLED` limit available tools, not who may invoke them.
 
 If hosted Gmail OAuth requires a public callback, limit that exception to
 `/oauth/gmail/callback` (the existing callback path), not `/mcp` or the whole
